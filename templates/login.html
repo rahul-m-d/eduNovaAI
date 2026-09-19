@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EduNova AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-shell">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <div class="brand">
+                        <div class="brand-logo">
+                            <div class="logo-core">◉</div>
+                            <div class="logo-ring"></div>
+                        </div>
+                        <div class="brand-text">
+                            <h1>EduNova <span>AI</span></h1>
+                            <p>SMART EDUCATIONAL ASSISTANT</p>
+                        </div>
+                    </div>
+                    <h1>Welcome Back</h1>
+                    <p>Log in to continue with your personalized student profile.</p>
+                </div>
+
+                <div id="auth-status" class="auth-status">Not signed in</div>
+
+                <form id="auth-form" class="auth-form">
+                    <input id="auth-username" type="text" placeholder="Username" autocomplete="username">
+                    <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password">
+                    <div class="auth-actions">
+                        <button id="login-btn" type="button">Login</button>
+                        <button id="register-btn" type="button">Create Account</button>
+                    </div>
+                </form>
+
+                <div class="auth-link-row">
+                    <a href="{{ url_for('register_page') }}">Need a new account? Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        const authStatus = document.getElementById('auth-status');
+        const authForm = document.getElementById('auth-form');
+        const authUsername = document.getElementById('auth-username');
+        const authPassword = document.getElementById('auth-password');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+
+        function updateAuthUI(username = '') {
+            if (authStatus) {
+                authStatus.textContent = username ? `Signed in as: ${username}` : 'Not signed in';
+            }
+        }
+
+        async function submitAuth(mode) {
+            if (!authUsername || !authPassword) return;
+            const username = authUsername.value.trim();
+            const password = authPassword.value.trim();
+            if (!username || !password) {
+                if (authStatus) authStatus.textContent = 'Please enter both username and password.';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/auth/${mode}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Authentication failed.');
+                }
+                authPassword.value = '';
+                updateAuthUI(data.username || username);
+                window.location.href = '/';
+            } catch (error) {
+                if (authStatus) {
+                    authStatus.textContent = error.message || 'Authentication failed.';
+                }
+            }
+        }
+
+        if (loginBtn) {
+            loginBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                submitAuth('login');
+            });
+        }
+
+        if (registerBtn) {
+            registerBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                window.location.href = '/register';
+            });
+        }
+    </script>
+</body>
+</html>

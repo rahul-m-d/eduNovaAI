@@ -1,0 +1,102 @@
+[
+  {
+    "name": "EduNova Merit Scholarship",
+    "category": "Merit",
+    "eligibility": "Students meeting the defined academic criteria",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Students",
+    "description": "Experimental scholarship record used for testing EduNova.",
+    "official_website": ""
+  },
+  {
+    "name": "Future Learner Scholarship",
+    "category": "Education",
+    "eligibility": "Eligible students according to scholarship rules",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Students",
+    "description": "Demo financial-support record for students.",
+    "official_website": ""
+  },
+  {
+    "name": "Technology Student Scholarship",
+    "category": "Technology",
+    "eligibility": "Students pursuing eligible technology programs",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Technology students",
+    "description": "Experimental scholarship supporting technology learners.",
+    "official_website": ""
+  },
+  {
+    "name": "Higher Education Support Scholarship",
+    "category": "Higher Education",
+    "eligibility": "Eligible students pursuing higher education",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Higher education students",
+    "description": "Demo scholarship designed to test educational support searches.",
+    "official_website": ""
+  },
+  {
+    "name": "Digital Learning Scholarship",
+    "category": "Digital Education",
+    "eligibility": "Eligible students",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Students",
+    "description": "Experimental scholarship record for digital education.",
+    "official_website": ""
+  },
+  {
+    "name": "Academic Excellence Scholarship",
+    "category": "Merit",
+    "eligibility": "Students meeting academic criteria",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "High-performing students",
+    "description": "Demo merit scholarship for testing search functionality.",
+    "official_website": ""
+  },
+  {
+    "name": "STEM Learning Scholarship",
+    "category": "STEM",
+    "eligibility": "Eligible students studying STEM subjects",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "STEM students",
+    "description": "Experimental scholarship for STEM education.",
+    "official_website": ""
+  },
+  {
+    "name": "Computer Applications Scholarship",
+    "category": "Computer Applications",
+    "eligibility": "Students enrolled in eligible computer programs",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Computer application students",
+    "description": "Demo scholarship record for students studying computer applications.",
+    "official_website": ""
+  },
+  {
+    "name": "Rural Student Education Scholarship",
+    "category": "Education Support",
+    "eligibility": "Eligible students according to program criteria",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Students",
+    "description": "Experimental record representing education support for students.",
+    "official_website": ""
+  },
+  {
+    "name": "First Generation Learner Scholarship",
+    "category": "Education Support",
+    "eligibility": "Eligible students according to program criteria",
+    "amount": "Experimental amount - verify before use",
+    "application_status": "Demo application",
+    "target_group": "Students",
+    "description": "Demo scholarship record for testing student-support searches.",
+    "official_website": ""
+  }
+]

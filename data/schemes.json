@@ -1,0 +1,102 @@
+[
+  {
+    "name": "EduNova Education Support Scheme",
+    "category": "Education",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental educational support",
+    "application_status": "Demo application",
+    "description": "Experimental government-scheme-style record for testing EduNova.",
+    "official_website": ""
+  },
+  {
+    "name": "Digital Education Support Scheme",
+    "category": "Digital Education",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental digital education support",
+    "application_status": "Demo application",
+    "description": "Demo scheme record focused on digital learning support.",
+    "official_website": ""
+  },
+  {
+    "name": "Student Skill Development Scheme",
+    "category": "Skill Development",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental skill development support",
+    "application_status": "Demo application",
+    "description": "Experimental scheme for testing skill-development searches.",
+    "official_website": ""
+  },
+  {
+    "name": "Higher Education Access Scheme",
+    "category": "Higher Education",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Higher education students",
+    "benefits": "Experimental higher education support",
+    "application_status": "Demo application",
+    "description": "Demo scheme designed to represent higher education support.",
+    "official_website": ""
+  },
+  {
+    "name": "Technology Education Scheme",
+    "category": "Technology",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Technology students",
+    "benefits": "Experimental technology education support",
+    "application_status": "Demo application",
+    "description": "Experimental educational technology scheme.",
+    "official_website": ""
+  },
+  {
+    "name": "Rural Education Support Scheme",
+    "category": "Education Support",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental education support",
+    "application_status": "Demo application",
+    "description": "Demo record representing support for students in rural areas.",
+    "official_website": ""
+  },
+  {
+    "name": "Student Career Development Scheme",
+    "category": "Career Development",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental career development support",
+    "application_status": "Demo application",
+    "description": "Experimental scheme for student career-development support.",
+    "official_website": ""
+  },
+  {
+    "name": "Digital Skills Development Scheme",
+    "category": "Skills",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental digital skills support",
+    "application_status": "Demo application",
+    "description": "Demo scheme for testing digital-skills searches.",
+    "official_website": ""
+  },
+  {
+    "name": "Women in Technology Education Scheme",
+    "category": "Technology Education",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental education support",
+    "application_status": "Demo application",
+    "description": "Experimental scheme record for technology education support.",
+    "official_website": ""
+  },
+  {
+    "name": "First Generation College Support Scheme",
+    "category": "Higher Education",
+    "eligibility": "Eligible students according to scheme rules",
+    "target_group": "Students",
+    "benefits": "Experimental higher education support",
+    "application_status": "Demo application",
+    "description": "Demo scheme record for testing higher education support searches.",
+    "official_website": ""
+  }
+]

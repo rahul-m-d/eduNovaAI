@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Bachelor of Computer Applications",
+    "course": "BCA",
+    "category": "Computer Applications",
+    "duration": "3 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate program focused on computer applications, programming and software development."
+  },
+  {
+    "name": "Bachelor of Technology in Computer Science",
+    "course": "B.Tech CSE",
+    "category": "Engineering",
+    "duration": "4 years",
+    "eligibility": "10+2 with required subjects",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate engineering program focused on computer science and software technologies."
+  },
+  {
+    "name": "Bachelor of Science in Computer Science",
+    "course": "B.Sc Computer Science",
+    "category": "Science",
+    "duration": "3 years",
+    "eligibility": "10+2 with relevant subjects",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate science program covering programming, computing and information technology."
+  },
+  {
+    "name": "Bachelor of Information Technology",
+    "course": "B.Sc IT",
+    "category": "Information Technology",
+    "duration": "3 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Program focused on information technology, software systems and digital technologies."
+  },
+  {
+    "name": "Bachelor of Business Administration",
+    "course": "BBA",
+    "category": "Management",
+    "duration": "3 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate management program covering business, finance, marketing and organizational skills."
+  },
+  {
+    "name": "Bachelor of Commerce",
+    "course": "B.Com",
+    "category": "Commerce",
+    "duration": "3 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate commerce program covering accounting, business and financial concepts."
+  },
+  {
+    "name": "Bachelor of Arts in Economics",
+    "course": "BA Economics",
+    "category": "Arts",
+    "duration": "3 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate program covering economics, markets, public policy and financial systems."
+  },
+  {
+    "name": "Bachelor of Science in Mathematics",
+    "course": "B.Sc Mathematics",
+    "category": "Science",
+    "duration": "3 years",
+    "eligibility": "10+2 with relevant subjects",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate mathematics program covering algebra, calculus, statistics and mathematical reasoning."
+  },
+  {
+    "name": "Bachelor of Design",
+    "course": "B.Des",
+    "category": "Design",
+    "duration": "4 years",
+    "eligibility": "10+2 or equivalent",
+    "fees": "Experimental data - verify with institution",
+    "description": "Undergraduate design program focused on creativity, visual communication and design practices."
+  },
+  {
+    "name": "Bachelor of Computer Science and Engineering",
+    "course": "B.E CSE",
+    "category": "Engineering",
+    "duration": "4 years",
+    "eligibility": "10+2 with required subjects",
+    "fees": "Experimental data - verify with institution",
+    "description": "Engineering program focused on computer science, programming and software engineering."
+  }
+]

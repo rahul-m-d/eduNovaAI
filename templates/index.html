@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <div class="logo-core">◉</div>
+                <div class="logo-ring"></div>
+            </div>
+
+            <div class="brand-text">
+                <h1>EduNova <span>AI</span></h1>
+                <p>SMART EDUCATIONAL ASSISTANT</p>
+            </div>
+
+        </div>
+
+        <div class="header-controls">
+
+            <div class="auth-panel">
+                <div id="auth-status" class="auth-status">Not signed in</div>
+                <form id="auth-form" class="auth-form">
+                    <input id="auth-username" type="text" placeholder="Username" autocomplete="username">
+                    <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password">
+                    <div class="auth-actions">
+                        <button id="register-btn" type="button">Register</button>
+                        <button id="login-btn" type="button">Login</button>
+                        <button id="logout-btn" type="button" class="hidden">Logout</button>
+                    </div>
+                </form>
+            </div>
+
+            <button id="theme-btn" class="icon-control" title="Toggle theme">☀</button>
+
+            <div class="language-control">
+                <label>
+                    <span class="status-dot"></span>
+                    LANGUAGE
+                </label>
+
+                <select id="language-select">
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Bengali">Bengali</option>
+                    <option value="Marathi">Marathi</option>
+                </select>
+            </div>
+
+            <div class="accuracy">
+                <div class="accuracy-top">
+                    <span>ACCURACY</span>
+                    <span class="accuracy-value">—</span>
+                </div>
+                <div class="accuracy-bar">
+                    <div id="accuracy-progress" class="accuracy-progress"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="main-area">
+
+        <aside class="student-profile-panel">
+
+            <div class="profile-header">
+                <div>
+                    <span class="profile-label">EDUNOVA PROFILE</span>
+                    <h2>Student Profile</h2>
+                    <p>Personalize your recommendations</p>
+                </div>
+
+                <div id="profile-status" class="profile-status">● ACTIVE</div>
+            </div>
+
+            <form id="student-profile-form" class="profile-form">
+
+                <div class="profile-field">
+                    <label for="education">EDUCATION LEVEL</label>
+                    <select id="education" name="education">
+                        <option value="">Select level</option>
+                        <option value="10th">10th</option>
+                        <option value="12th">12th</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Undergraduate">Undergraduate</option>
+                        <option value="Graduate">Graduate</option>
+                    </select>
+                </div>
+
+                <div class="profile-field">
+                    <label for="gender">GENDER</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="profile-field">
+                    <label for="marks">MARKS / PERCENTAGE</label>
+                    <input id="marks" name="marks" type="number" min="0" max="100" placeholder="Example: 82">
+                </div>
+
+                <div class="profile-field">
+                    <label for="course">PREFERRED COURSE</label>
+                    <input id="course" name="course" type="text" placeholder="BCA, Engineering, MBBS...">
+                </div>
+
+                <div class="profile-field">
+                    <label for="location">PREFERRED LOCATION</label>
+                    <input id="location" name="location" type="text" placeholder="Bangalore, Chennai...">
+                </div>
+
+                <div class="profile-field">
+                    <label for="budget">ANNUAL BUDGET</label>
+                    <select id="budget" name="budget">
+                        <option value="">Select budget</option>
+                        <option value="50000">Below ₹50,000</option>
+                        <option value="100000">₹50,000 – ₹1 Lakh</option>
+                        <option value="300000">₹1 – ₹3 Lakhs</option>
+                        <option value="500000">₹3 – ₹5 Lakhs</option>
+                        <option value="600000">Above ₹5 Lakhs</option>
+                    </select>
+                </div>
+
+                <div class="profile-field">
+                    <label for="interests">INTERESTS</label>
+                    <input id="interests" name="interests" type="text" placeholder="AI, coding, medicine...">
+                </div>
+
+                <div class="profile-field">
+                    <label for="scholarship_interest">SCHOLARSHIP INTEREST</label>
+                    <select id="scholarship_interest" name="scholarship_interest">
+                        <option value="">Any</option>
+                        <option value="merit">Merit</option>
+                        <option value="financial aid">Financial aid</option>
+                        <option value="sports">Sports</option>
+                        <option value="technology">Technology</option>
+                        <option value="women">Women</option>
+                    </select>
+                </div>
+
+                <div class="profile-field">
+                    <label for="exam_focus">EXAM FOCUS</label>
+                    <select id="exam_focus" name="exam_focus">
+                        <option value="">No preference</option>
+                        <option value="JEE Main">JEE Main</option>
+                        <option value="NEET UG">NEET UG</option>
+                        <option value="CUET UG">CUET UG</option>
+                        <option value="CAT">CAT</option>
+                        <option value="CLAT">CLAT</option>
+                    </select>
+                </div>
+
+                <input type="hidden" name="category" value="General">
+
+                <button id="save-profile-btn" class="save-profile-btn" type="button">
+                    <span>✦</span>
+                    Save Student Profile
+                </button>
+            </form>
+
+            <button id="recommendation-btn" class="recommendation-btn" type="button">
+                <span>◈</span>
+                <div>
+                    <strong>Get Personalized Recommendations</strong>
+                    <small>Colleges • Courses • Scholarships</small>
+                </div>
+                <span class="recommend-arrow">→</span>
+            </button>
+
+            <section class="recommendation-panel" aria-live="polite">
+                <div class="section-label">MATCH ENGINE</div>
+                <div id="recommendation-results" class="recommendation-results">
+                    <div class="recommendation-empty">
+                        <div class="empty-icon">🎯</div>
+                        <h3>Recommendation engine ready</h3>
+                        <p>Complete your student profile to get tailored college matches.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="assessment-panel">
+                <div class="section-label">SELF ASSESSMENT</div>
+                <h3>Career Fit Check</h3>
+                <p>Answer a few quick questions to see your likely strengths and best-fit course direction.</p>
+
+                <div id="assessment-questions" class="assessment-questions"></div>
+                <button id="assessment-btn" type="button" class="assessment-btn">Check My Course Fit</button>
+
+                <div id="assessment-result" class="assessment-result hidden"></div>
+            </section>
+
+        </aside>
+
+        <div class="chat-wrapper">
+
+            <div class="chat-header">
+                <div class="chat-header-main">
+                    <h2>EduNova AI</h2>
+                    <p>Education assistant</p>
+                </div>
+                <div class="header-status">ONLINE</div>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+
+                <div class="message bot-message">
+                    <div class="bot-avatar">◉</div>
+                    <div class="message-content">
+                        <div class="message-name">EDUNOVA AI</div>
+
+                        <div class="message-card">
+                            <h3>Welcome to EduNova AI</h3>
+                            <p>Ask me about colleges, courses, scholarships, government schemes, and career guidance.</p>
+                            <p class="help-text">Build your profile to get tailored recommendations for your goals.</p>
+
+                            <div class="quick-options">
+                                <button class="quick-btn" type="button" data-question="Which course should I choose after 12th?">Courses</button>
+                                <button class="quick-btn" type="button" data-question="Suggest affordable colleges in Bangalore">Affordable colleges</button>
+                                <button class="quick-btn" type="button" data-question="What scholarships are available for students?">Scholarships</button>
+                            </div>
+
+                            <div class="welcome-footer">
+                                <span>STATUS: READY</span>
+                                <span id="welcome-time">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <section class="career-insight-panel">
+                <div class="section-label">PERSONALIIZED MOTIVATION</div>
+                <div id="motivation-box" class="motivation-box">
+                    Complete the profile and assessment to get a personalized motivational direction.
+                </div>
+            </section>
+
+            <section class="history-panel">
+                <div class="section-label">SHORTLIST HISTORY</div>
+                <ul id="history-list" class="history-list">
+                    <li>No saved shortlist yet.</li>
+                </ul>
+                <button id="export-shortlist" type="button" class="export-btn">Download Shortlist</button>
+            </section>
+
+            <div class="input-area">
+                <button id="mic-btn" class="input-icon-btn" type="button" title="Voice input">🎙</button>
+                <input id="chat-input" type="text" placeholder="Ask EduNova AI anything...">
+                <button id="send-btn" class="send-btn" type="button">➤</button>
+            </div>
+
+            <div class="input-footer">
+                <span>AI SEARCH • GENAI EDUCATION</span>
+                <span class="build-number">v1.0</span>
+            </div>
+
+            <button id="floating-ai" class="floating-ai" title="EduNova AI">
+                <span>◉</span>
+            </button>
+
+            <section id="search-panel" class="search-panel hidden">
+                <div class="search-panel-header">
+                    <h2>Search Results</h2>
+                    <button id="close-search" class="close-search" type="button">×</button>
+                </div>
+                <div id="search-results"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

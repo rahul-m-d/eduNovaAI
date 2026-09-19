@@ -1,0 +1,92 @@
+[
+  {
+    "name": "JEE Main",
+    "category": "Engineering Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Entrance examination used for undergraduate engineering admissions.",
+    "official_website": ""
+  },
+  {
+    "name": "NEET UG",
+    "category": "Medical Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Entrance examination for undergraduate medical education.",
+    "official_website": ""
+  },
+  {
+    "name": "CUET UG",
+    "category": "University Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "University entrance examination for undergraduate admissions.",
+    "official_website": ""
+  },
+  {
+    "name": "CAT",
+    "category": "Management Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Entrance examination used for postgraduate management admissions.",
+    "official_website": ""
+  },
+  {
+    "name": "GATE",
+    "category": "Engineering and Technology",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Examination covering higher-level engineering and technology subjects.",
+    "official_website": ""
+  },
+  {
+    "name": "CLAT",
+    "category": "Law Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Entrance examination for law programs.",
+    "official_website": ""
+  },
+  {
+    "name": "NATA",
+    "category": "Architecture Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Entrance examination related to undergraduate architecture education.",
+    "official_website": ""
+  },
+  {
+    "name": "CMAT",
+    "category": "Management Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Management entrance examination for eligible postgraduate applicants.",
+    "official_website": ""
+  },
+  {
+    "name": "UGC NET",
+    "category": "Higher Education",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Examination associated with eligibility for academic and research roles.",
+    "official_website": ""
+  },
+  {
+    "name": "KCET",
+    "category": "State Entrance",
+    "conducting_body": "Experimental data",
+    "eligibility": "As specified by the official examination rules",
+    "application_status": "Check official website",
+    "description": "Experimental state-level entrance examination record for testing EduNova search.",
+    "official_website": ""
+  }
+]
