@@ -1,13 +1,17 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from datetime import datetime
 from pathlib import Path
+from functools import lru_cache
 import json
+import os
 import re
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "edunova-secret-key-change-me"
+app.config["SECRET_KEY"] = os.environ.get("EDUNOVA_SECRET_KEY") or os.environ.get("FLASK_SECRET_KEY") or "dev-secret-key-change-me"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -286,7 +290,9 @@ def parse_fee(value):
     return number
 
 
+@lru_cache(maxsize=None)
 def load_json(path):
+    path = str(path)
     try:
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
@@ -805,6 +811,8 @@ def auth_me():
 
 @app.route("/")
 def home():
+    if not get_current_user():
+        return redirect(url_for("login_page"))
     return render_template("index.html")
 
 
@@ -978,8 +986,6 @@ def search():
 @app.route("/api/profile", methods=["POST"])
 def save_profile():
 
-    global student_profile
-
     user = get_current_user()
     if not user:
         return jsonify({"success": False, "message": "Please register or log in to save your profile."}), 401
@@ -1070,10 +1076,11 @@ def save_profile():
     # STORE PROFILE
     # -----------------------------------------
 
+    existing_profile = load_student_profile_from_db(user["id"]) or {}
     assessment_result = (
         data.get("assessment_result")
         if data.get("assessment_result") is not None
-        else (student_profile.get("assessment_result") if student_profile else None)
+        else existing_profile.get("assessment_result")
     )
 
     student_profile = {
@@ -1092,14 +1099,15 @@ def save_profile():
     }
 
     persist_student_profile(student_profile, user["id"])
+    saved_profile = load_student_profile_from_db(user["id"]) or student_profile
 
     return jsonify({
         "success": True,
         "message": "Student profile saved successfully.",
-        "profile": student_profile,
-        "scholarships": filter_scholarships(student_profile),
-        "exams": filter_exams(student_profile),
-        "assessment_result": student_profile.get("assessment_result")
+        "profile": saved_profile,
+        "scholarships": filter_scholarships(saved_profile),
+        "exams": filter_exams(saved_profile),
+        "assessment_result": saved_profile.get("assessment_result")
     })
 
 
@@ -1115,8 +1123,6 @@ def get_profile():
         return jsonify({"success": False, "message": "Please register or log in to view your profile."}), 401
 
     profile = load_student_profile_from_db(user["id"])
-    global student_profile
-    student_profile = profile
 
     if not profile:
         return jsonify({
@@ -1136,8 +1142,6 @@ def get_profile():
 
 @app.route("/api/recommendations", methods=["GET", "POST"])
 def recommendations():
-
-    global student_profile
 
     user = get_current_user()
     if not user:
@@ -1199,8 +1203,6 @@ def recommendations():
     methods=["POST"]
 )
 def save_profile_and_recommend():
-
-    global student_profile
 
     user = get_current_user()
     if not user:

@@ -2366,29 +2366,23 @@ if (
 ========================================================= */
 
 if (floatingAI) {
+    floatingAI.innerHTML = "<span>💬</span>";
+    floatingAI.setAttribute("aria-label", "Open chat assistant");
 
-    floatingAI.addEventListener(
-        "click",
-        () => {
+    floatingAI.addEventListener("click", () => {
+        const target = document.querySelector(".chat-wrapper") || chatBox;
 
-            if (chatInput) {
-                chatInput.focus();
-            }
-
-            if (chatBox) {
-
-                chatBox.scrollTo({
-
-                    top:
-                        chatBox.scrollHeight,
-
-                    behavior:
-                        "smooth"
-                });
-            }
-
+        if (target) {
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
         }
-    );
+
+        if (chatInput) {
+            setTimeout(() => chatInput.focus(), 250);
+        }
+    });
 }
 
 
