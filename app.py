@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, session, redirect, url_for
+from flask import Flask, render_template, request, jsonify, session, url_for
 from datetime import datetime
 from pathlib import Path
 from functools import lru_cache
@@ -6,7 +6,8 @@ import json
 import os
 import re
 import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("EDUNOVA_SECRET_KEY") or os.environ.get("FLASK_SECRET_KEY") or "dev-secret-key-change-me"
@@ -455,58 +456,104 @@ def load_colleges():
 
 COLLEGES = load_colleges()
 
-ASSESSMENT_QUESTIONS = [
-    {
-        "id": "logic",
-        "text": "I enjoy solving logic, coding, and analytical problems.",
-        "weights": {
-            "strongly_agree": {"technology": 3, "science": 2},
-            "agree": {"technology": 2, "science": 1},
-            "neutral": {"technology": 1, "science": 1, "business": 1},
-            "disagree": {"business": 1, "law": 1}
-        }
-    },
-    {
-        "id": "people",
-        "text": "I like working with people, leadership, and communication.",
-        "weights": {
-            "strongly_agree": {"business": 3, "law": 2},
-            "agree": {"business": 2, "law": 1},
-            "neutral": {"business": 1, "law": 1, "technology": 1},
-            "disagree": {"technology": 1, "science": 1}
-        }
-    },
-    {
-        "id": "creativity",
-        "text": "I enjoy creative, visual, and design-based work.",
-        "weights": {
-            "strongly_agree": {"design": 3},
-            "agree": {"design": 2, "business": 1},
-            "neutral": {"design": 1, "technology": 1},
-            "disagree": {"technology": 1, "science": 1, "law": 1}
-        }
-    },
-    {
-        "id": "healthcare",
-        "text": "I am interested in healthcare, biology, and helping people medically.",
-        "weights": {
-            "strongly_agree": {"medical": 3, "science": 2},
-            "agree": {"medical": 2, "science": 1},
-            "neutral": {"science": 1, "technology": 1},
-            "disagree": {"technology": 1, "business": 1}
-        }
-    },
-    {
-        "id": "structure",
-        "text": "I prefer structured, rule-based systems and practical problem solving.",
-        "weights": {
-            "strongly_agree": {"technology": 2, "law": 2},
-            "agree": {"technology": 1, "law": 1, "science": 1},
-            "neutral": {"business": 1, "design": 1},
-            "disagree": {"design": 1, "medical": 1}
-        }
-    }
+ASSISTANT_INTENT_EXAMPLES = {
+    "course": [
+        "what courses can I study",
+        "which degree should I choose",
+        "help me choose a career path",
+        "tell me about BCA and computer applications",
+        "what can I study after school",
+        "I want to learn software development",
+        "suggest a business or science degree",
+        "undergraduate program options"
+    ],
+    "college": [
+        "find colleges near me",
+        "universities in Bangalore",
+        "which institute offers computer science",
+        "where can I study engineering",
+        "show campuses for undergraduate admission",
+        "colleges that offer BCA",
+        "recommend a university in Bengaluru",
+        "compare colleges by location and course"
+    ],
+    "scholarship": [
+        "find scholarships for students",
+        "how can I get financial aid",
+        "I need funding for college tuition",
+        "student grants and bursaries",
+        "help paying my education fees",
+        "financial assistance for university",
+        "merit based funding for students",
+        "what fee support is available"
+    ],
+    "scheme": [
+        "government schemes for education",
+        "public programs that support students",
+        "government benefits for learners",
+        "education assistance from the government",
+        "skill development support program",
+        "PMKVY training scheme",
+        "public funding for higher education",
+        "student welfare initiatives"
+    ],
+    "exam": [
+        "which entrance exams should I take",
+        "engineering admission tests like JEE",
+        "medical entrance test information",
+        "how do I prepare for NEET",
+        "university admission examination dates",
+        "tests required for college admissions",
+        "tell me about CUET and CAT",
+        "competitive exams for students"
+    ]
+}
+ASSISTANT_INTENT_LABELS = [
+    intent
+    for intent, examples in ASSISTANT_INTENT_EXAMPLES.items()
+    for _ in examples
 ]
+ASSISTANT_INTENT_VECTORIZER = TfidfVectorizer(ngram_range=(1, 2), stop_words="english")
+ASSISTANT_INTENT_VECTORS = ASSISTANT_INTENT_VECTORIZER.fit_transform(
+    example
+    for examples in ASSISTANT_INTENT_EXAMPLES.values()
+    for example in examples
+)
+ASSISTANT_COMMON_STOP_WORDS = {
+    "a", "an", "the", "i", "me", "my", "we", "our", "you", "your",
+    "to", "for", "in", "at", "on", "of", "do", "does", "did", "is",
+    "are", "was", "were", "be", "been", "being", "can", "could", "would",
+    "should", "what", "which", "how", "when", "where", "why", "who",
+    "please", "need", "want", "looking", "around", "nearby"
+}
+ASSISTANT_INTENT_STOP_WORDS = {
+    "course": {"course", "courses", "degree", "degrees", "study", "studies", "student", "students", "program", "programs", "education", "learn", "learning", "help", "find", "show", "tell", "suggest", "recommend", "option", "options"},
+    "college": {"college", "colleges", "university", "universities", "institute", "institutes", "campus", "campuses", "admission", "admissions", "study", "student", "students", "education", "help", "find", "show", "tell", "suggest", "recommend", "near", "me"},
+    "scholarship": {"scholarship", "scholarships", "financial", "aid", "funding", "grant", "grants", "bursary", "bursaries", "tuition", "fee", "fees", "support", "assistance", "pay", "paying", "college", "university", "education", "student", "students", "available", "help", "find", "show", "what", "can", "get"},
+    "scheme": {"government", "govt", "scheme", "schemes", "program", "programs", "benefit", "benefits", "support", "assistance", "funding", "education", "student", "students", "learner", "learners", "public", "help", "find", "show", "what", "available"},
+    "exam": {"exam", "exams", "examination", "examinations", "test", "tests", "entrance", "admission", "admissions", "student", "students", "school", "schools", "prepare", "preparation", "take", "help", "find", "show", "tell", "which", "should"}
+}
+
+
+def classify_assistant_intent(question):
+    query_vector = ASSISTANT_INTENT_VECTORIZER.transform([question])
+    if query_vector.nnz == 0:
+        return None
+
+    similarities = cosine_similarity(query_vector, ASSISTANT_INTENT_VECTORS)[0]
+    best_index = int(similarities.argmax())
+    if similarities[best_index] < 0.16:
+        return None
+    return ASSISTANT_INTENT_LABELS[best_index]
+
+
+def get_assistant_query_terms(question, intent):
+    stop_words = ASSISTANT_INTENT_STOP_WORDS[intent]
+    return [
+        term
+        for term in re.findall(r"[a-z0-9]+", normalize_text(question))
+        if term not in stop_words and term not in ASSISTANT_COMMON_STOP_WORDS and len(term) > 1
+    ]
 
 COURSE_LIBRARY = load_json(DATA_DIR / "courses.json")
 COURSE_KEYWORDS = {
@@ -557,18 +604,6 @@ def score_course_fit(preferred_course, college_courses):
             matched_reason.append(f"Aligned study stream: {course}")
 
     return best_score, matched_reason
-
-
-# =========================================================
-# IN-MEMORY STUDENT PROFILE
-# =========================================================
-# For now the profile is stored while Flask is running.
-#
-# Later:
-# SQLite / MySQL / PostgreSQL
-# =========================================================
-
-student_profile = load_student_profile_from_db()
 
 
 def filter_scholarships(profile):
@@ -658,176 +693,13 @@ def build_explanation(college, profile, score, reasons):
     )
 
 
-def get_course_recommendation_from_assessment(answers):
-    category_scores = {
-        "technology": 0,
-        "business": 0,
-        "design": 0,
-        "science": 0,
-        "medical": 0,
-        "law": 0
-    }
-
-    if isinstance(answers, dict):
-        answer_map = answers
-    else:
-        answer_map = {}
-        for index, item in enumerate(answers or []):
-            if isinstance(item, dict):
-                answer_map[item.get("id")] = item.get("answer")
-            elif isinstance(item, (list, tuple)) and len(item) > 1:
-                answer_map[item[0]] = item[1]
-
-    for question in ASSESSMENT_QUESTIONS:
-        question_id = question["id"]
-        answer = str(answer_map.get(question_id, "neutral")).strip().lower()
-        weights = question["weights"].get(answer, {})
-        for key, value in weights.items():
-            category_scores[key] = category_scores.get(key, 0) + value
-
-    if not any(category_scores.values()):
-        return {
-            "score": 0,
-            "level": "Beginner",
-            "recommended_course": "BCA",
-            "motivation": "Start by exploring careers that match your interests and keep your options open while you learn more.",
-            "details": {
-                "technology": 0,
-                "business": 0,
-                "design": 0,
-                "science": 0,
-                "medical": 0,
-                "law": 0
-            }
-        }
-
-    recommended_track = max(category_scores, key=category_scores.get)
-    mapping = {
-        "technology": "BCA",
-        "business": "BBA",
-        "design": "B.Des",
-        "science": "B.Sc",
-        "medical": "MBBS",
-        "law": "LLB"
-    }
-    score_total = sum(category_scores.values())
-    level = "Advanced" if score_total >= 18 else "Intermediate" if score_total >= 10 else "Beginner"
-
-    motivational_by_track = {
-        "technology": "Your answers show a strong problem-solving mindset. A technology-focused path like BCA can help you build a future in software, data, and digital innovation.",
-        "business": "You seem naturally drawn to strategy, communication, and people. A business-oriented course like BBA can help you grow in management, finance, and leadership.",
-        "design": "Your creative instincts and visual thinking point toward design. A creative course such as B.Des can turn your imagination into a real career path.",
-        "science": "Your responses suggest curiosity and analytical thinking. A science-oriented course such as B.Sc can open the door to research, analytics, and applied labs.",
-        "medical": "You are showing a strong interest in healthcare and helping others. A medical pathway like MBBS may be a meaningful fit if you want a patient-centered and science-based career.",
-        "law": "Your answers suggest a preference for structure, argument, and public service. A legal path like LLB can support a career in advocacy, governance, and justice."
-    }
-
-    return {
-        "score": score_total,
-        "level": level,
-        "recommended_course": mapping.get(recommended_track, "BCA"),
-        "motivation": motivational_by_track.get(recommended_track, "Keep exploring options and compare your strengths with the course that feels most aligned to your goals."),
-        "details": category_scores
-    }
-
-
-# =========================================================
-# AUTHENTICATION
-# =========================================================
-
-@app.route("/api/auth/register", methods=["POST"])
-def register_user():
-    data = request.get_json(silent=True) or {}
-    username = str(data.get("username", "")).strip()
-    password = str(data.get("password", "")).strip()
-
-    if not username or not password:
-        return jsonify({"success": False, "message": "Username and password are required."}), 400
-    if len(username) < 3:
-        return jsonify({"success": False, "message": "Username must be at least 3 characters long."}), 400
-    if len(password) < 6:
-        return jsonify({"success": False, "message": "Use a stronger password with at least 6 characters."}), 400
-
-    conn = get_db_connection()
-    existing = conn.execute("SELECT id FROM users WHERE username = ?", (username,)).fetchone()
-    if existing:
-        conn.close()
-        return jsonify({"success": False, "message": "This username is already registered."}), 409
-
-    password_hash = generate_password_hash(password)
-    cursor = conn.execute(
-        "INSERT INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
-        (username, password_hash, datetime.now().isoformat())
-    )
-    user_id = cursor.lastrowid
-    conn.commit()
-    conn.close()
-
-    session["user_id"] = user_id
-    session["username"] = username
-
-    return jsonify({"success": True, "message": "Registration successful.", "username": username})
-
-
-@app.route("/api/auth/login", methods=["POST"])
-def login_user():
-    data = request.get_json(silent=True) or {}
-    username = str(data.get("username", "")).strip()
-    password = str(data.get("password", "")).strip()
-
-    if not username or not password:
-        return jsonify({"success": False, "message": "Username and password are required."}), 400
-
-    conn = get_db_connection()
-    user = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
-    conn.close()
-
-    if not user or not check_password_hash(user["password_hash"], password):
-        return jsonify({"success": False, "message": "Invalid username or password."}), 401
-
-    session["user_id"] = user["id"]
-    session["username"] = user["username"]
-
-    return jsonify({"success": True, "message": "Login successful.", "username": user["username"]})
-
-
-@app.route("/api/auth/logout", methods=["POST"])
-def logout_user():
-    session.clear()
-    return jsonify({"success": True, "message": "Logged out successfully."})
-
-
-@app.route("/api/auth/me", methods=["GET"])
-def auth_me():
-    user = get_current_user()
-    if not user:
-        return jsonify({"success": False, "user": None}), 401
-    return jsonify({"success": True, "user": {"id": user["id"], "username": user["username"]}})
-
-
 # =========================================================
 # HOME PAGE
 # =========================================================
 
 @app.route("/")
 def home():
-    if not get_current_user():
-        return redirect(url_for("login_page"))
     return render_template("index.html")
-
-
-@app.route("/register")
-def register_page():
-    if get_current_user():
-        return redirect(url_for("home"))
-    return render_template("register.html")
-
-
-@app.route("/login")
-def login_page():
-    if get_current_user():
-        return redirect(url_for("home"))
-    return render_template("login.html")
 
 
 # =========================================================
@@ -845,20 +717,13 @@ def assistant():
             "results": []
         })
 
-    q = question.lower()
+    intent = classify_assistant_intent(question)
 
     # -----------------------------------------
     # COURSE
     # -----------------------------------------
 
-    if any(word in q for word in [
-        "course",
-        "degree",
-        "bca",
-        "btech",
-        "bba",
-        "bcom"
-    ]):
+    if intent == "course":
 
         results = [
             {
@@ -886,13 +751,39 @@ def assistant():
     # SCHOLARSHIP
     # -----------------------------------------
 
-    if "scholarship" in q:
+    if intent == "scholarship":
+        scholarship_data = load_json(DATA_DIR / "scholarships.json")
+        query_terms = get_assistant_query_terms(question, intent)
+        matches = []
+
+        for item in scholarship_data:
+            haystack = " ".join([
+                str(item.get("name", "")),
+                str(item.get("category", "")),
+                str(item.get("eligibility", "")),
+                str(item.get("description", "")),
+                str(item.get("target_group", ""))
+            ]).lower()
+
+            if not query_terms or any(term in haystack for term in query_terms):
+                matches.append({
+                    "name": item.get("name", "Scholarship"),
+                    "category": item.get("category", "Scholarship"),
+                    "eligibility": item.get("eligibility", "Check official criteria"),
+                    "amount": item.get("amount", "Check official website"),
+                    "application_status": item.get("application_status", "Check official website"),
+                    "description": item.get("description", ""),
+                    "official_website": item.get("official_website", "")
+                })
+
+        if matches:
+            return jsonify({
+                "answer": "Here are some scholarship options related to your query.",
+                "results": matches[:5]
+            })
 
         return jsonify({
-            "answer": (
-                "EduNova can help identify scholarships based on "
-                "academic performance, category, income and course."
-            ),
+            "answer": "I can help you find scholarships based on your academic profile, course, or category.",
             "results": []
         })
 
@@ -900,18 +791,79 @@ def assistant():
     # GOVERNMENT SCHEME
     # -----------------------------------------
 
-    if any(word in q for word in [
-        "government scheme",
-        "govt scheme",
-        "scheme",
-        "pmkvy"
-    ]):
+    if intent == "scheme":
+        scheme_data = load_json(DATA_DIR / "schemes.json")
+        query_terms = get_assistant_query_terms(question, intent)
+        matches = []
+
+        for item in scheme_data:
+            haystack = " ".join([
+                str(item.get("name", "")),
+                str(item.get("category", "")),
+                str(item.get("eligibility", "")),
+                str(item.get("description", "")),
+                str(item.get("target_group", "")),
+                str(item.get("benefits", ""))
+            ]).lower()
+
+            if not query_terms or any(term in haystack for term in query_terms):
+                matches.append({
+                    "name": item.get("name", "Scheme"),
+                    "category": item.get("category", "Education Support"),
+                    "eligibility": item.get("eligibility", "Check official criteria"),
+                    "benefits": item.get("benefits", "Check official website"),
+                    "application_status": item.get("application_status", "Check official website"),
+                    "description": item.get("description", ""),
+                    "official_website": item.get("official_website", "")
+                })
+
+        if matches:
+            return jsonify({
+                "answer": "Here are some education schemes related to your query.",
+                "results": matches[:5]
+            })
 
         return jsonify({
-            "answer": (
-                "EduNova can help students explore potentially relevant "
-                "government education and skill-development schemes."
-            ),
+            "answer": "I can help you explore government education and skill-development schemes.",
+            "results": []
+        })
+
+    # -----------------------------------------
+    # EXAM
+    # -----------------------------------------
+
+    if intent == "exam":
+        exam_data = load_json(DATA_DIR / "exams.json")
+        query_terms = get_assistant_query_terms(question, intent)
+        matches = []
+
+        for item in exam_data:
+            haystack = " ".join([
+                str(item.get("name", "")),
+                str(item.get("category", "")),
+                str(item.get("description", "")),
+                str(item.get("conducting_body", ""))
+            ]).lower()
+
+            if not query_terms or any(term in haystack for term in query_terms):
+                matches.append({
+                    "name": item.get("name", "Exam"),
+                    "category": item.get("category", "Entrance Exam"),
+                    "conducting_body": item.get("conducting_body", "Check official website"),
+                    "eligibility": item.get("eligibility", "Check official criteria"),
+                    "application_status": item.get("application_status", "Check official website"),
+                    "description": item.get("description", ""),
+                    "official_website": item.get("official_website", "")
+                })
+
+        if matches:
+            return jsonify({
+                "answer": "Here are some entrance exams and test options related to your query.",
+                "results": matches[:5]
+            })
+
+        return jsonify({
+            "answer": "I can help you compare exam options, eligibility, and preparation paths.",
             "results": []
         })
 
@@ -919,10 +871,64 @@ def assistant():
     # COLLEGE
     # -----------------------------------------
 
-    if "college" in q:
+    if intent == "college":
+        normalized_query = question.strip().lower()
+        location_aliases = {
+            "bangalore": ("bangalore", "bengaluru"),
+            "bengaluru": ("bangalore", "bengaluru"),
+            "mangaluru": ("mangaluru",),
+            "vellore": ("vellore",),
+            "pune": ("pune",),
+            "delhi": ("delhi",),
+            "hyderabad": ("hyderabad",)
+        }
+        selected_location = None
+        for alias, canonical in location_aliases.items():
+            if alias in normalized_query:
+                selected_location = alias
+                break
+
+        matches = []
+        for college in COLLEGES:
+            location_text = str(college.get("location", "")).lower()
+            searchable = " ".join([
+                college["name"],
+                location_text,
+                " ".join(college["courses"]),
+                college["type"],
+            ]).lower()
+
+            if selected_location:
+                location_variants = location_aliases[selected_location]
+                if not any(location in location_text or location in searchable for location in location_variants):
+                    continue
+            else:
+                match_text = normalized_query
+                if "college" in match_text:
+                    match_text = match_text.replace("college", "").replace("colleges", "").strip()
+                if match_text and match_text not in searchable:
+                    continue
+
+            matches.append({
+                "name": college["name"],
+                "type": college["type"],
+                "location": college["location"],
+                "course": ", ".join(college["courses"]),
+                "fees": format_fee(college["fees"]),
+                "eligibility": f'{college["eligibility"]}% minimum',
+                "entrance": college["entrance"],
+                "official_website": college["website"]
+            })
+
+        if matches:
+            location_label = selected_location or "your search"
+            return jsonify({
+                "answer": f"Here are some colleges related to {location_label}.",
+                "results": matches[:5]
+            })
 
         return jsonify({
-            "answer": "I can help you find colleges based on course, location, marks and budget. Try creating your Student Profile first.",
+            "answer": "I can help you find colleges based on course, location, marks and budget.",
             "results": []
         })
 
@@ -987,8 +993,7 @@ def search():
 def save_profile():
 
     user = get_current_user()
-    if not user:
-        return jsonify({"success": False, "message": "Please register or log in to save your profile."}), 401
+    user_id = user["id"] if user else None
 
     data = request.get_json(silent=True)
 
@@ -1076,7 +1081,7 @@ def save_profile():
     # STORE PROFILE
     # -----------------------------------------
 
-    existing_profile = load_student_profile_from_db(user["id"]) or {}
+    existing_profile = load_student_profile_from_db(user_id) or {}
     assessment_result = (
         data.get("assessment_result")
         if data.get("assessment_result") is not None
@@ -1098,8 +1103,8 @@ def save_profile():
         "updated_at": datetime.now().isoformat()
     }
 
-    persist_student_profile(student_profile, user["id"])
-    saved_profile = load_student_profile_from_db(user["id"]) or student_profile
+    persist_student_profile(student_profile, user_id)
+    saved_profile = load_student_profile_from_db(user_id) or student_profile
 
     return jsonify({
         "success": True,
@@ -1119,10 +1124,9 @@ def save_profile():
 def get_profile():
 
     user = get_current_user()
-    if not user:
-        return jsonify({"success": False, "message": "Please register or log in to view your profile."}), 401
+    user_id = user["id"] if user else None
 
-    profile = load_student_profile_from_db(user["id"])
+    profile = load_student_profile_from_db(user_id)
 
     if not profile:
         return jsonify({
@@ -1144,20 +1148,19 @@ def get_profile():
 def recommendations():
 
     user = get_current_user()
-    if not user:
-        return jsonify({"success": False, "message": "Please register or log in to get recommendations."}), 401
+    user_id = user["id"] if user else None
 
     if request.method == "POST":
 
         data = request.get_json(silent=True) or {}
 
         if data:
-            student_profile = normalize_profile(data, load_student_profile_from_db(user["id"]))
+            student_profile = normalize_profile(data, load_student_profile_from_db(user_id))
             if data.get("assessment_result") is not None:
                 student_profile["assessment_result"] = data.get("assessment_result")
-            persist_student_profile(student_profile, user["id"])
+            persist_student_profile(student_profile, user_id)
 
-    student_profile = load_student_profile_from_db(user["id"])
+    student_profile = load_student_profile_from_db(user_id)
     if not student_profile:
 
         return jsonify({
@@ -1205,8 +1208,7 @@ def recommendations():
 def save_profile_and_recommend():
 
     user = get_current_user()
-    if not user:
-        return jsonify({"success": False, "message": "Please register or log in to continue."}), 401
+    user_id = user["id"] if user else None
 
     data = request.get_json(silent=True)
 
@@ -1221,8 +1223,8 @@ def save_profile_and_recommend():
     # SAVE PROFILE
     # -----------------------------------------
 
-    student_profile = normalize_profile(data, load_student_profile_from_db(user["id"]))
-    persist_student_profile(student_profile, user["id"])
+    student_profile = normalize_profile(data, load_student_profile_from_db(user_id))
+    persist_student_profile(student_profile, user_id)
 
     results = generate_recommendations(student_profile)
 

@@ -60,18 +60,6 @@ const searchResults =
    STUDENT PROFILE ELEMENTS
 ========================================================= */
 
-const profileForm =
-    document.getElementById("student-profile-form");
-
-const saveProfileBtn =
-    document.getElementById("save-profile-btn");
-
-const recommendationBtn =
-    document.getElementById("recommendation-btn");
-
-const profileStatus =
-    document.getElementById("profile-status");
-
 const recommendationResults =
     document.getElementById("recommendation-results");
 const assessmentQuestionsEl = document.getElementById("assessment-questions");
@@ -80,12 +68,6 @@ const assessmentResult = document.getElementById("assessment-result");
 const motivationBox = document.getElementById("motivation-box");
 const historyList = document.getElementById("history-list");
 const exportShortlistBtn = document.getElementById("export-shortlist");
-const studentScoreBadge = document.getElementById("student-score-badge");
-const studentScoreLevel = document.getElementById("student-score-level");
-const scoreMarks = document.getElementById("score-marks");
-const scoreCourse = document.getElementById("score-course");
-const scoreFit = document.getElementById("score-fit");
-const studentScoreMessage = document.getElementById("student-score-message");
 
 
 /* =========================================================
@@ -1810,58 +1792,6 @@ function renderRecommendations(results) {
 }
 
 
-/* =========================================================
-   PROFILE BUTTON
-========================================================= */
-
-if (saveProfileBtn) {
-
-    saveProfileBtn.addEventListener(
-        "click",
-        (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            saveStudentProfile();
-        }
-    );
-}
-
-
-/* =========================================================
-   RECOMMENDATION BUTTON
-========================================================= */
-
-if (recommendationBtn) {
-
-    recommendationBtn.addEventListener(
-        "click",
-        (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            getRecommendations();
-        }
-    );
-}
-
-
-/* =========================================================
-   PROFILE FORM SUBMIT
-========================================================= */
-
-if (profileForm) {
-
-    profileForm.addEventListener(
-        "submit",
-        (event) => {
-
-            event.preventDefault();
-            event.stopPropagation();
-            saveStudentProfile();
-
-        }
-    );
-}
-
 if (assessmentBtn) {
     assessmentBtn.addEventListener('click', () => {
         const result = runAssessment();
@@ -2700,9 +2630,6 @@ function safeUrl(url) {
 /* =========================================================
    INITIALIZATION
 ========================================================= */
-
-loadStudentProfile();
-
 
 console.log(
     "EduNova AI interface loaded successfully."
